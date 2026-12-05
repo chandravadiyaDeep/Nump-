@@ -19,6 +19,7 @@ These documents supersede older product and architecture decisions where they co
 9. [REPOSITORY_MIGRATION_AUDIT.md](REPOSITORY_MIGRATION_AUDIT.md) — current repository findings and migration plan.
 10. [RESEARCH_REFERENCES.md](RESEARCH_REFERENCES.md) — primary technical references and research questions.
 11. [DECISIONS.md](DECISIONS.md) — decision log and unresolved decisions.
+12. [POC_PLAN.md](POC_PLAN.md) — isolated Pyodide/scikit-learn runtime validation plan.
 
 ## Planning rule
 
