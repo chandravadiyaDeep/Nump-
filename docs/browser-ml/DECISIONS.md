@@ -24,17 +24,17 @@ The product intentionally limits dataset size to fit browser processing. Do not 
 
 ## Proposed decisions requiring founder review
 
-### P-001 — Browser ML runtime
-**Proposal:** Pyodide in a dedicated Web Worker with NumPy/pandas/SciPy/scikit-learn, subject to proof-of-concept.  
-**Status:** Proposed, not locked.
+### D-006 — Browser ML runtime proof-of-concept
+**Status:** Approved for technical validation, 2026-12-05; architecture not yet accepted for production.  
+Run a disposable proof of concept using pinned Pyodide in a dedicated Web Worker, with NumPy, pandas, SciPy and scikit-learn. The POC must prove CSV/XLSX ingestion, classification and regression workflows, cancellation, memory/runtime behaviour and the no-data-egress requirement. A failed gate requires revising the architecture before product implementation.
 
-### P-002 — Initial task support
-**Proposal:** Classification and regression for V1.  
-**Status:** Proposed, not locked.
+### D-007 — V1 ML task support
+**Status:** Approved by founder, 2026-12-05.  
+V1 supports both classification and regression. This approval is conditional on technical feasibility and correctness gates; it does not authorize full product implementation.
 
-### P-003 — Initial file formats
-**Proposal:** CSV and XLSX only for V1.  
-**Status:** Proposed, not locked.
+### D-008 — V1 file formats
+**Status:** Approved by founder, 2026-12-05.  
+V1 accepts CSV and XLSX only. Format-specific parser compatibility, malformed-file handling and resource limits must be validated in the POC.
 
 ### P-004 — Desktop-first training support
 **Proposal:** Current desktop Chrome/Edge first; expand browser support after benchmarks.  
