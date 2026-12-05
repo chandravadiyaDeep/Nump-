@@ -32,7 +32,7 @@
     } else if (message.type === "RUNTIME_READY") {
       state.ready = true;
       setStatus("runtimeStatus", "Ready — " + message.versions.join(" · ") + " | " + message.elapsedMs + " ms");
-      $("initButton").disabled = false;
+      $("initButton").disabled = true;
       $("fileInput").disabled = false;
     } else if (message.type === "RUNTIME_ERROR") {
       state.ready = false;
