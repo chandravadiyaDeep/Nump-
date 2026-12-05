@@ -1,6 +1,6 @@
 # NUMPA Browser-Only ML Platform — Planning Pack
 
-**Status:** Product direction approved; implementation not started from this plan.  
+**Status:** Product direction and V1 task/file-format decisions approved; runtime POC authorized; full product implementation not authorized.  
 **Branch:** `product/browser-only-ml-platform`  
 **Purpose:** Single index for the new browser-only NUMPA product.
 
@@ -22,7 +22,7 @@ These documents supersede older product and architecture decisions where they co
 
 ## Planning rule
 
-Do not begin feature implementation until the founder reviews and approves this planning pack. Before implementation, run the baseline tests/build, preserve a recoverable baseline, and agree the exact V1 dataset limits and supported task types.
+Do not begin feature implementation until the founder reviews and approves this planning pack. Before implementation, run the baseline tests/build, preserve a recoverable baseline, and complete the runtime POC, agree evidence-based V1 dataset limits, and review the go/no-go report. V1 task support (classification + regression) and formats (CSV + XLSX) are approved, subject to technical validation.
 
 ## Product in one sentence
 
