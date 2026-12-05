@@ -5,6 +5,7 @@
 This is a planning roadmap, not permission to start implementation. Complete the planning review and architecture proof before feature work. Work in small phases with tests and reports.
 
 ## Phase 0 — Baseline preservation and repository audit
+**Status:** Main branch preservation and isolated feature branch are complete; baseline build/test execution remains pending. Do not claim baseline verification until the commands are run and results recorded.
 - Record current main SHA and working branch.
 - Run current frontend build, JS tests and Python API tests where environment permits.
 - Capture existing feature inventory and routes.
@@ -13,6 +14,7 @@ This is a planning roadmap, not permission to start implementation. Complete the
 **Exit:** baseline report and rollback path approved.
 
 ## Phase 1 — Browser runtime proof of concept (authorized next phase; not product implementation)
+**Status:** Initial standalone harness committed; browser execution and all validation gates remain pending.
 - Create a disposable POC isolated from the production application and existing product flows.
 - Load pinned Pyodide in a Web Worker.
 - Verify NumPy, pandas, SciPy and scikit-learn package compatibility.
