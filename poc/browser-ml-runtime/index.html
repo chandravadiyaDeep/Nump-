@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>NUMPA — Browser ML Runtime POC</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background:#0b1020; color:#e7ecf7; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:32px 18px 60px; }
+    main { max-width:980px; margin:0 auto; }
+    h1 { margin:0 0 8px; font-size:clamp(28px,5vw,42px); }
+    h2 { font-size:18px; margin:0 0 14px; }
+    p { color:#aab5ca; line-height:1.6; }
+    .muted { color:#93a1bb; font-size:13px; }
+    .warning { border:1px solid #805d2c; background:#2b2115; color:#f6d69b; padding:13px 15px; border-radius:12px; }
+    .panel { background:#121a2d; border:1px solid #26324a; border-radius:16px; padding:20px; margin-top:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    label { display:block; color:#b9c5d9; font-size:13px; margin-bottom:7px; }
+    input,select,button { width:100%; border-radius:10px; border:1px solid #34415b; padding:11px 12px; background:#0c1425; color:#edf2fb; font:inherit; }
+    input[type=file] { padding:9px; }
+    button { cursor:pointer; background:#315bd6; border-color:#426be5; font-weight:650; }
+    button.secondary { background:#1b2942; border-color:#3b4b67; }
+    button.danger { background:#532b36; border-color:#854354; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .actions button { width:auto; flex:1 1 170px; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#080e1a; border:1px solid #27344d; border-radius:12px; padding:14px; color:#c7d4e9; font-size:12px; line-height:1.5; max-height:420px; overflow:auto; }
+    .status { min-height:24px; color:#a9c4ff; font-size:14px; }
+    .pill { display:inline-block; padding:4px 8px; border:1px solid #34415b; border-radius:999px; color:#9fb1ce; font-size:12px; margin:3px 5px 3px 0; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { padding:8px; border-bottom:1px solid #2a3851; text-align:left; }
+    th { color:#aabbd5; }
+    @media(max-width:600px) { body { padding:22px 12px; } .panel { padding:15px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>NUMPA Runtime POC</h1>
+  <p>Isolated technical experiment: browser-local CSV/XLSX parsing and tabular ML using Pyodide, scikit-learn and a Web Worker.</p>
+  <div class="warning"><strong>POC only — not the production app.</strong> Static runtime assets are fetched from pinned CDNs. Your selected file is processed in the worker; this prototype does not call a NUMPA upload API.</div>
+
+  <section class="panel">
+    <h2>1. Runtime</h2>
+    <div class="status" id="runtimeStatus">Runtime not initialized.</div>
+    <div class="actions">
+      <button id="initButton">Initialize runtime</button>
+      <button class="secondary" id="generateXlsxButton">Generate sample XLSX</button>
+    </div>
+    <p class="muted">First initialization downloads the pinned Pyodide runtime and scientific packages. Cold-start time is recorded.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Load a local dataset</h2>
+    <label for="fileInput">CSV or XLSX file</label>
+    <input id="fileInput" type="file" accept=".csv,.xlsx">
+    <div class="status" id="fileStatus">No dataset loaded.</div>
+    <div id="columnList"></div>
+    <div id="preview"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Run a model pipeline</h2>
+    <div class="grid">
+      <div>
+        <label for="taskSelect">ML task</label>
+        <select id="taskSelect">
+          <option value="classification">Classification</option>
+          <option value="regression">Regression</option>
+        </select>
+      </div>
+      <div>
+        <label for="targetSelect">Target column</label>
+        <select id="targetSelect" disabled><option value="">Load a dataset first</option></select>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="trainButton" disabled>Run pipeline</button>
+      <button class="danger" id="cancelButton" disabled>Cancel worker</button>
+      <button class="secondary" id="resetButton">Clear workspace</button>
+    </div>
+    <div class="status" id="trainStatus">Waiting for a dataset.</div>
+    <pre id="results">No results yet.</pre>
+  </section>
+
+  <section class="panel">
+    <h2>4. Privacy and validation notes</h2>
+    <ul class="muted">
+      <li>Do not use real, confidential or personal datasets in this experiment.</li>
+      <li>Use browser DevTools Network and Application panels to verify traffic and storage.</li>
+      <li>Static CDN requests are expected; selected file contents must not be sent in any request.</li>
+      <li>Do not claim the product is fully private until the audit is completed and documented.</li>
+    </ul>
+  </section>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
