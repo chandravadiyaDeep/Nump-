@@ -1,0 +1,17 @@
+hours_studied,attendance,practice_tests,study_group,passed
+2,55,1,no,no
+3,60,1,no,no
+4,65,2,yes,no
+5,72,2,yes,yes
+6,75,3,no,yes
+7,80,3,yes,yes
+8,88,4,yes,yes
+1,45,0,no,no
+9,92,5,yes,yes
+3,58,1,no,no
+6,78,3,yes,yes
+4,68,2,no,no
+7,84,4,yes,yes
+2,52,1,yes,no
+5,70,2,no,yes
+8,90,4,no,yes
