@@ -13,13 +13,13 @@ function send(type, payload = {}) {
 }
 
 function loadClassicScript(url) {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = url;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error("Could not load static script: " + url));
-    document.head.appendChild(script);
-  });
+  // Classic workers have importScripts but no DOM; load pinned scripts into this worker scope.
+  try {
+    importScripts(url);
+    return Promise.resolve();
+  } catch (error) {
+    return Promise.reject(new Error("Could not load static worker script: " + url + " — " + error.message));
+  }
 }
 
 async function initialize() {
