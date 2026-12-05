@@ -23,7 +23,7 @@ A single static web application. All dataset parsing, profiling, transformations
 ## 3. Functional requirements
 
 ### FR-01 Upload and ingestion
-- Accept only documented file types and size/shape limits.
+- Accept CSV and XLSX only for V1. Enforce documented file types and size/shape limits; numeric limits remain unset until benchmark evidence is available.
 - Read selected files using browser APIs; do not POST file bytes to any server.
 - Validate extension, content signature/parseability, encoding, workbook sheets and parser errors.
 - Let users choose a worksheet where applicable.
@@ -70,7 +70,7 @@ A single static web application. All dataset parsing, profiling, transformations
 - Identify possible ID, timestamp and post-outcome columns for user review.
 
 ### FR-07 Model training
-- V1 tasks: classification and regression, after engine feasibility gates pass.
+- V1 tasks: both classification and regression, approved 2026-12-05, conditional on engine feasibility and correctness gates.
 - Offer a transparent, bounded candidate set.
 - Apply task-appropriate preprocessing in each model pipeline.
 - Use reproducible random seeds and a documented train/validation/test protocol.
