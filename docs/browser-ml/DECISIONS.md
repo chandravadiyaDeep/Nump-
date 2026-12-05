@@ -22,7 +22,7 @@ Upload → validation/structuring → EDA → cleaning → visualization → fea
 **Status:** Approved in principle; numeric limits pending benchmark.  
 The product intentionally limits dataset size to fit browser processing. Do not publish numeric limits until tested.
 
-## Proposed decisions requiring founder review
+## Approved decisions and proposals requiring founder review
 
 ### D-006 — Browser ML runtime proof-of-concept
 **Status:** Approved for technical validation, 2026-12-05; architecture not yet accepted for production.  
