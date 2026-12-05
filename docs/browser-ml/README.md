@@ -21,6 +21,10 @@ These documents supersede older product and architecture decisions where they co
 11. [DECISIONS.md](DECISIONS.md) — decision log and unresolved decisions.
 12. [POC_PLAN.md](POC_PLAN.md) — isolated Pyodide/scikit-learn runtime validation plan.
 
+## POC implementation
+
+The initial standalone harness is under [`poc/browser-ml-runtime/`](../../poc/browser-ml-runtime/). It is an isolated technical experiment only. Browser execution, reference-metric comparison, performance benchmarks and privacy audits remain pending; see its `reports/POC_RESULTS.md`.
+
 ## Planning rule
 
 Do not begin feature implementation until the founder reviews and approves this planning pack. Before implementation, run the baseline tests/build, preserve a recoverable baseline, and complete the runtime POC, agree evidence-based V1 dataset limits, and review the go/no-go report. V1 task support (classification + regression) and formats (CSV + XLSX) are approved, subject to technical validation.
