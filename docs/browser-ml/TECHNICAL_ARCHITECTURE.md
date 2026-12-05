@@ -6,7 +6,7 @@ Build a static, client-side web application. The production app must not depend 
 
 Static hosting serves application assets only. Dataset contents, derived data, fitted models and predictions stay in browser memory.
 
-## 2. Proposed stack (subject to proof-of-concept)
+## 2. Proposed stack (POC approved; production adoption conditional)
 
 - UI: existing React/Next.js frontend, configured for static export if compatible with the chosen hosting.
 - Compute runtime: pinned Pyodide version running in a dedicated Web Worker.
@@ -16,7 +16,7 @@ Static hosting serves application assets only. Dataset contents, derived data, f
 - State: in-memory typed workflow store; no persistent browser storage for user data.
 - Tests: pure engine unit tests, browser integration tests, ML reference fixtures and network privacy tests.
 
-This is a proposed architecture, not a statement that these packages are already integrated.
+This stack is authorized only for a disposable technical proof of concept. Pyodide + scikit-learn + Web Workers is not yet an approved production architecture and is not integrated into the product.
 
 ## 3. Runtime topology
 
