@@ -30,7 +30,7 @@ The harness currently loads pinned static runtime assets from public CDNs. Those
 
 - Pyodide boot inside a dedicated classic Web Worker.
 - Local CSV parsing using pandas in the worker.
-- Local XLSX parsing using SheetJS in the worker, then DataFrame construction in Pyodide.
+- Local XLSX parsing using SheetJS in the worker (first worksheet only in this POC), then DataFrame construction in Pyodide.
 - Deterministic classification and regression pipelines with train/test separation.
 - Numerical/categorical preprocessing inside scikit-learn pipelines.
 - Progress messages, worker termination cancellation and reset.
@@ -44,6 +44,7 @@ The harness currently loads pinned static runtime assets from public CDNs. Those
 - A cancellation terminates the worker. A fresh worker must be created and the file reloaded afterward.
 - No production dataset-size limit is established by this prototype.
 - CDN access is required for the pinned runtime/library assets.
+- The POC reads only the first worksheet in an XLSX workbook; worksheet selection is a product requirement for a later phase.
 - The POC has not been declared privacy-audited or production-ready.
 
 ## Automated static checks
