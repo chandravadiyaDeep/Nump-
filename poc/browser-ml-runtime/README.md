@@ -46,6 +46,10 @@ The harness currently loads pinned static runtime assets from public CDNs. Those
 - CDN access is required for the pinned runtime/library assets.
 - The POC has not been declared privacy-audited or production-ready.
 
+## Automated static checks
+
+A GitHub Actions workflow checks JavaScript syntax and basic local-data/runtime policy invariants. These static checks do not replace real-browser ML correctness, performance or privacy testing.
+
 ## Validation checklist
 
 - [ ] Pyodide initializes in a Web Worker.
