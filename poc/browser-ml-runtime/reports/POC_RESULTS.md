@@ -1,6 +1,6 @@
 # NUMPA Browser ML Runtime POC — Results
 
-**Status:** Not yet executed in a real browser.  
+**Status:** Initial standalone harness committed; not yet executed in a real browser.  
 **Decision:** Pending evidence.  
 **Date:** 2026-12-05
 
@@ -18,6 +18,17 @@ Do not mark any gate as passed until the run is reproducible and evidence is att
 | Pyodide | 0.27.7 (requested; verify actual loaded version) |
 | SheetJS | 0.18.5 (requested; verify actual loaded version) |
 | NumPy / pandas / SciPy / scikit-learn | Capture from runtime output |
+
+## Implemented harness inventory
+
+- Standalone HTML interface and worker-based runtime initialization.
+- Pinned Pyodide 0.27.7 and SheetJS 0.18.5 asset references.
+- CSV parsing through pandas and XLSX first-sheet parsing through SheetJS.
+- Three candidate pipelines for each task, including a dummy baseline.
+- Deterministic synthetic CSV fixtures for classification and regression.
+- Browser-generated XLSX fixture.
+- Worker termination cancellation and workspace reset.
+- GitHub Actions static syntax/policy workflow added; execution has not yet been observed.
 
 ## Functional validation
 
