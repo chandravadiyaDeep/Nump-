@@ -1,0 +1,17 @@
+area_sqft,bedrooms,age_years,neighborhood,price_lakh
+650,1,18,east,32
+720,1,15,east,35
+850,2,12,north,44
+900,2,10,north,48
+1050,2,8,west,54
+1150,2,7,west,58
+1250,3,6,north,67
+1380,3,5,north,72
+1450,3,4,east,74
+1600,3,3,west,83
+1720,3,2,west,89
+1850,4,2,north,98
+1950,4,1,east,101
+2100,4,1,west,112
+2250,4,0,north,119
+2400,4,0,west,127
