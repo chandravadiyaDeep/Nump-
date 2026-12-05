@@ -1,0 +1,57 @@
+name: Browser ML POC Static Checks
+
+on:
+  push:
+    branches:
+      - product/browser-only-ml-platform
+    paths:
+      - "poc/browser-ml-runtime/**"
+      - ".github/workflows/browser-ml-poc.yml"
+  pull_request:
+    branches:
+      - product/browser-only-ml-platform
+    paths:
+      - "poc/browser-ml-runtime/**"
+      - ".github/workflows/browser-ml-poc.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JavaScript syntax
+        run: |
+          node --check poc/browser-ml-runtime/app.js
+          node --check poc/browser-ml-runtime/worker.js
+      - name: Check worker runtime and local-data policy
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          root = Path("poc/browser-ml-runtime")
+          worker = (root / "worker.js").read_text()
+          app = (root / "app.js").read_text()
+          html = (root / "index.html").read_text()
+
+          assert 'const PYODIDE_VERSION = "0.27.7"' in worker
+          assert 'xlsx@0.18.5' in worker
+          assert 'importScripts(url)' in worker
+          assert 'loadPackage(["numpy", "pandas", "scipy", "scikit-learn"])' in worker
+          assert 'train_test_split(' in worker
+          assert 'classification' in worker and 'regression' in worker
+          assert 'localStorage' not in app + worker
+          assert 'sessionStorage' not in app + worker
+          assert 'indexedDB' not in app + worker
+          assert 'fetch(' not in app + worker
+          assert 'XMLHttpRequest' not in app + worker
+          assert 'accept=".csv,.xlsx"' in html
+          print("POC static policy checks passed.")
+          PY
