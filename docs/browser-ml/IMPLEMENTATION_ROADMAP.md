@@ -12,15 +12,16 @@ This is a planning roadmap, not permission to start implementation. Complete the
 - Create a new product branch and keep the planning pack isolated.
 **Exit:** baseline report and rollback path approved.
 
-## Phase 1 — Browser runtime proof of concept
+## Phase 1 — Browser runtime proof of concept (authorized next phase; not product implementation)
+- Create a disposable POC isolated from the production application and existing product flows.
 - Load pinned Pyodide in a Web Worker.
 - Verify NumPy, pandas, SciPy and scikit-learn package compatibility.
-- Parse CSV/XLSX locally.
+- Parse CSV and XLSX locally; no other V1 formats.
 - Run reference classification and regression workflows.
 - Test cancellation, errors and worker lifecycle.
 - Measure cold start, warm start, memory and training time.
 - Verify no dataset content leaves browser.
-**Exit:** architecture proof report, selected versions, measured limits and go/no-go decision.
+**Exit:** architecture proof report, exact selected versions, measured limits, reproducible test evidence and explicit go/no-go recommendation. Founder review is required before Phase 2 or any full product implementation.
 
 ## Phase 2 — Product foundation
 - Static-only build/deployment configuration.
